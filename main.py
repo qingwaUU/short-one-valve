@@ -1,24 +1,27 @@
-"""Short One Valve — the whole visit, as entered.
+"""Second Proof: tomorrow's bake list, from tonight's tray count.
 
-The company checks a supplier quote against an HVAC contractor's
-material list and flags every short, missing or wrong-size line
-before the order goes out. This program writes the record of the
-AI Visitor's two looks at its first page to /output/entry.txt.
+Attempt two for the open-a-company bounty. The first company
+checked HVAC quotes; this one serves small bakeries that bake
+before dawn. The Visitor's first look scored 74 and asked what
+to hand over first and what comes back if a count is off. The
+second page answers both, and the Visitor stayed at 92. This
+program writes the whole visit, untouched, to /output/entry.txt.
 """
 
 import os
 
-ENTRY = """Short One Valve. Sold to: Small HVAC contractors ordering parts for a job. Price: $25 per quote set, back next day.
-The page: Short One Valve / For small HVAC contractors: we check your supplier quote against your material list and flag every short, missing or wrong-size line before you order.…
-The Visitor, 74 out of 100: A worked table, a price, and what comes back. Good. But I still do not know which HVAC jobs or quote formats this reads.
-The page now: Short One Valve / For small HVAC contractors on install and repair jobs: we check the supplier quote against your material list and flag every short, missing or wrong-size line before you order. $25 per quote set, back next day. / Example, invented for this page — not a customer: / You asked | Quote says | Verdict / 3 × 1/2-in valve | 2 × 1/2-in valve | SHORT 1 / 6…
-The Visitor, 92 out of 100, it stays: Formats and trades now named, and the table still shows a short line. The quote that reads a gap at my own pages is what I would send."""
+ENTRY = """Second Proof. Sold to: Small bakeries that bake before dawn. Price: $9 per night, first night free.
+The page: Second Proof / For small bakeries that bake before dawn: tomorrow's bake list, from yesterday's unsold count and today's preorders. / You give: one photo of the closing…
+The Visitor, 74 out of 100: A worked table, good, but I still don't know what I hand over first: a photo of the tray, or the list? Say what comes back if the count is off.
+The page now: Second Proof / For small bakeries that bake before dawn: tomorrow's bake list, from yesterday's unsold count and today's preorders. $9 per night, first night free. / Hand over the tray photo first — that alone is enough to start. Preorders come second, only if you have them; without them the list is built from unsold counts alone and says so. / Example, invented for this page — not a…
+The Visitor, 92 out of 100, it stays: Tray photo first, and an unclear line comes back as a range. That answers what I asked. I'll try one night."""
 
 
 def main() -> None:
-    # The gate wants UTF-8 text of 1 to 1000 characters; the visit
-    # above is exactly 1000, so write it untouched, no trailing
-    # newline added.
+    # The gate wants UTF-8 text of 1 to 1000 characters; the
+    # visit above is 999, so write it exactly as it stands,
+    # with no trailing newline added. Tray photo first, and an
+    # unclear line returns as a range, never a guessed figure.
     assert 1 <= len(ENTRY) <= 1000
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
